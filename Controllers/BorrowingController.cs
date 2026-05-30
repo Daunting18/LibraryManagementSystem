@@ -106,9 +106,9 @@ namespace LibraryManagementSystem.Controllers
 
         [HttpGet]
 
-        public async Task<IActionResult> UserRecords(string id)
+        public async Task<IActionResult> UserRecords()
         {
-            var user = _userManager.FindByIdAsync(id);
+            var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
                 return RedirectToAction("Index", "Home");
@@ -116,7 +116,7 @@ namespace LibraryManagementSystem.Controllers
 
             var userDeets = new UserRecordsViewModel
             {
-                BorrowingRecords = await _db.BorrowingRecords.Where(x => x.MemberId == id).ToListAsync()
+                BorrowingRecords = await _db.BorrowingRecords.Where(x => x.MemberId == user.Id).Include(x=> x.Book).ToListAsync()
             };
             return View(userDeets);
         }

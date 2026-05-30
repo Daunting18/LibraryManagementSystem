@@ -3,6 +3,5 @@
     public class UserRecordsViewModel
     {
         public IEnumerable<BorrowingRecord> BorrowingRecords { get; set; }
-
     }
 }

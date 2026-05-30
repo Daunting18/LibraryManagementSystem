@@ -1,0 +1,37 @@
+﻿@model LibraryManagementSystem.Models.DeleteMemberViewModel;
+<h1>
+    DELETE MEMBER CONFIRMATION PAGE
+</h1>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th> MEMBER ID </th>
+        <th> MEMBER USERNAME</th>
+        <th> MEMBER FULL NAME</th>
+        <th> MEMBER EMAIL</th>
+        <th> MEMBER PHONE NUMBER</th>
+        <th> MEMBER SINCE</th>
+    </tr>
+
+    <tbody>
+
+        @foreach (var member in Model.Members)
+        {
+            <tr>
+                <td> @member.Id </td>
+                <td> @member.UserName</td>
+                <td> @member.FullName</td>
+                <td> @member.Email</td>
+                <td> @member.PhoneNumber</td>
+                <td> @member.MemberSince</td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+<form asp-action="DeleteMember" method="post">
+  <input type="hidden" name ="member_id" value="@Model.SelectedMemberId" />
+
+    <button type="submit"> DELETE MEMBER </button>
+</form>

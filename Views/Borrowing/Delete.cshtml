@@ -1,0 +1,36 @@
+﻿@model LibraryManagementSystem.Models.DeleteBorrowingRecords;
+<h1> BORROWING RECORDS </h1>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th> ID </th>
+        <th> BOOK ID </th>
+        <th> MEMBER ID </th>
+        <th> BORROWED DATE</th>
+        <th> DUE DATE</th>
+        <th> RETURNED DATE</th>
+        <th> RETURNED STATUS</th>
+    </tr>
+
+    <tbody>
+        @foreach (var records in Model.Records)
+        {
+            <tr>
+                <td>@records.Id</td>
+                <td>@records.BookId</td>
+                <td>@records.MemberId</td>
+                <td>@records.BorrowedDate</td>
+                <td>@records.DueDate</td>
+                <td>@records.ReturnedDate</td>
+                <td>@records.IsReturned</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<form asp-action="Delete" method="post">
+    <input name="id" value="@Model.RecordId" type="hidden" />
+
+    <button type="submit"> DELETE RECORD </button>
+</form>

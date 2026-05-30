@@ -1,0 +1,39 @@
+﻿@model List<LibraryManagementSystem.Models.Member>;
+
+<h1> LIST OF MEMBERS </h1>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th> MEMBER ID </th>
+        <th> MEMBER USERNAME</th>
+        <th> MEMBER FULL NAME</th>
+        <th> MEMBER EMAIL</th>
+        <th> MEMBER PHONE NUMBER</th>
+        <th> MEMBER SINCE</th>
+        <th> ADMIN ACTIONS </th>
+
+    </tr>
+
+    <tbody> 
+        @foreach (var member in Model)
+        {
+            <tr>
+                <td>@member.Id</td>
+                <td>@member.UserName</td>
+                <td>@member.FullName</td>
+                <td>@member.Email</td>
+                <td>@member.PhoneNumber</td>
+                <td>@member.MemberSince</td>
+
+                <td>
+                    <a asp-action="EditMember" asp-controller="Member" asp-route-member_id="@member.Id"> EDIT </a>
+
+                    <a asp-action="DeleteMember" asp-controller="Member" asp-route-member_id="@member.Id"> REMOVE </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

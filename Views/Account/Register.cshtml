@@ -1,0 +1,63 @@
+﻿@model LibraryManagementSystem.Models.RegisterViewModel;
+@{
+    Layout = null;
+}
+<h1> REGISTER PAGE </h1>
+
+<form asp-action="Register" method="post">
+
+
+    <div> 
+
+        <label asp-for="FullName"></label>
+        <input asp-for ="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <div>
+
+        <label asp-for="UserName">CREATE USERNAME</label>
+        <input asp-for="UserName" />
+        <span asp-validation-for="UserName"></span>
+    </div>
+
+    
+    <div>
+
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    
+    <div>
+
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" />
+        <span asp-validation-for="PhoneNumber"></span>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"> </div>
+    <div>
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    
+    <div>
+
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" />
+        <span asp-validation-for="ConfirmPassword"></span>
+    </div>
+
+    <button type="submit"> REGISTER </button>
+
+
+
+
+
+
+</form>

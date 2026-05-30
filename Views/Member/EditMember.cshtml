@@ -1,0 +1,32 @@
+﻿@model LibraryManagementSystem.Models.EditMemberViewModel;
+
+<h1> UPDATE MEMBER DETAILS </h1>
+<form asp-action="EditMember" method="post">
+    <input type="hidden" asp-for="@Model.Id" />
+
+    <div>
+
+        <label asp-for="FullName"> FULL NAME </label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <div>
+        <label asp-for="UserName"> USER NAME </label>
+        <input asp-for="UserName" />
+        <span asp-validation-for="UserName"></span>
+    </div>
+
+    <div>
+
+        <label asp-for="PhoneNumber"> PHONE NUMBER</label>
+        <input asp-for="PhoneNumber" />
+        <span asp-validation-for="PhoneNumber"></span>
+    </div>
+
+
+    <button type="submit"> UPDATE MEMBER </button>
+
+
+
+</form>

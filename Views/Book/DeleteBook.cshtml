@@ -1,0 +1,42 @@
+﻿@model LibraryManagementSystem.Models.DeleteBookViewModel;
+<h1> DELETE BOOK </h1>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th> BOOK ID</th>
+        <th> TITLE </th>
+        <th> AUTHOR </th>
+        <th> ISBN </th>
+        <th> GENRE </th>
+        <th> TOTAL COPIES </th>
+        <th> AVAILABLE COPIES </th>
+    </tr>
+
+    <tbody>
+
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td> @book.Id</td>
+                <td> @book.Title</td>
+                <td> @book.Author</td>
+                <td> @book.ISBN</td>
+                <td> @book.Genre</td>
+                <td> @book.TotalCopies</td>
+                <td> @book.AvailableCopies</td>
+            </tr>
+        }
+    </tbody>
+
+
+
+
+</table>
+
+<form asp-action="DeleteBook" method="post"> 
+    <input type="hidden" value="@Model.SelectedBookId" name="id"/> 
+
+    <button type="submit"> DELETE BOOK </button>
+
+</form>

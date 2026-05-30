@@ -1,0 +1,37 @@
+﻿@model LibraryManagementSystem.Models.UserBorrowBookModel
+<h1>BORROW BOOK CONFIRMATION</h1>
+
+<table class="table table-bordered table-striped">
+
+<tr>
+    <th> BOOK ID</th>
+    <th> TITLE </th>
+    <th> AUTHOR </th>
+    <th> ISBN </th>
+    <th> GENRE </th>
+    <th> TOTAL COPIES </th>
+    <th> AVAILABLE COPIES </th>
+</tr>
+
+<tbody>
+
+    @foreach (var book in Model.Books)
+    {
+        <tr>
+            <td> @book.Id</td>
+            <td> @book.Title</td>
+            <td> @book.Author</td>
+            <td> @book.ISBN</td>
+            <td> @book.Genre</td>
+            <td> @book.TotalCopies</td>
+            <td> @book.AvailableCopies</td>
+        </tr>
+    }
+</tbody>
+</table>
+
+<form asp-action="BorrowBook" method="post">
+    <input type="hidden" asp-for="BookId" value="@Model.BookId" />
+    <input type="hidden" asp-for="MemberId" value="@Model.MemberId" />
+    <button type="submit"> BORROW BOOK </button>
+</form>

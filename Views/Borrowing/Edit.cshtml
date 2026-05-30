@@ -1,0 +1,10 @@
+﻿@model LibraryManagementSystem.Models.EditBorrowingRecord;
+<h1> EDIT BORROWING RECORD </h1>
+
+<form asp-action="Edit" method="post"> 
+    
+    <label asp-for="IsReturned"> RETURNED STATUS </label>
+    <select asp-for="IsReturned" asp-items="ViewBag.IsReturned"> <option value=""> EDIT STATUS </option></select>
+
+    <button type="submit"> UPDATE RECORD </button>
+</form>

@@ -1,0 +1,51 @@
+﻿@model LibraryManagementSystem.Models.UserBorrowBookModel;
+
+
+<h1> Library Catalogue </h1>
+
+<table class="table table-bordered table-striped">
+    
+    <tr>
+        <th> BOOK ID</th>
+        <th> TITLE </th>
+        <th> AUTHOR </th>
+        <th> ISBN </th>
+        <th> GENRE </th>
+        <th> TOTAL COPIES </th>
+        <th> AVAILABLE COPIES </th>
+        <th> ADMIN ACTIONS </th>
+    </tr>
+
+    <tbody>
+
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td> @book.Id</td>
+                <td> @book.Title</td>
+                <td> @book.Author</td>
+                <td> @book.ISBN</td>
+                <td> @book.Genre</td>
+                <td> @book.TotalCopies</td>
+                <td> @book.AvailableCopies</td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="EditBook" asp-controller="Book" asp-route-id="@book.Id"> EDIT BOOK </a>
+                        <a asp-action="DeleteBook" asp-controller="Book" asp-route-id="@book.Id"> REMOVE </a>
+                    </td>
+                }
+                @if (User.IsInRole("User"))
+                {
+                    <td>
+                        <a asp-action="BorrowBook" asp-controller="Book" asp-route-id="@book.Id" asp-route-member_id="@Model.MemberId"> BORROW BOOK </a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+
+
+
+
+</table>

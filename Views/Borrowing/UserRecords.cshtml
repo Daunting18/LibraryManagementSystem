@@ -1,0 +1,59 @@
+﻿@model LibraryManagementSystem.Models.UserRecordsViewModel;
+<h1> USER RECORDS </h1>
+
+<h2> USER INFORMATION</h2>
+<table class="table table-bordered table table-striped">
+
+    <tr>
+        <th> USER FULL NAME </th>
+        <th> USERNAME</th>
+        <th> USER EMAIL </th>
+        <th> MEMBER SINCE </th>
+        <th> USER PHONE NUMBER</th>
+    </tr>
+
+    <tbody>
+        @foreach (var member in Model.BorrowingRecords)
+        {
+            <tr>
+                <td> @member.Member.FullName</td>
+                <td> @member.Member.UserName</td>
+                <td> @member.Member.Email</td>
+                <td> @member.Member.MemberSince</td>
+                <td> @member.Member.PhoneNumber</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<h2> BORROWING RECORDS </h2>
+
+<table class="table table-bordered table-striped"> 
+
+    <tr> 
+        <th> BORROWING ID </th>
+        <th> BOOK TITLE </th>
+        <th> BOOK ID </th>
+        <th> BORROWED DATE </th>
+        <th> DUE DATE</th>
+        <th> RETURNED DATE </th>
+        <th> STATUS </th>
+    </tr>
+
+    <tbody> 
+
+        @foreach (var records in Model.BorrowingRecords)
+        {
+            <tr>
+                <td> @records.Id</td>
+                <td> @records.Book.Title</td>
+                <td> @records.BookId</td>
+                <td> @records.BorrowedDate</td>
+                <td> @records.DueDate</td>
+                <td> @records.ReturnedDate</td>
+                <td> @records.IsReturned</td>
+            </tr>
+        }
+    </tbody>
+</table>
